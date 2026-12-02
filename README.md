@@ -1,5 +1,7 @@
 # WordCraft — Word Formation Master
 
+**Live app:** [kuchurtep-cpu.github.io/wordcraft](https://kuchurtep-cpu.github.io/wordcraft/)
+
 A polished, static web app for learning English word formation through a two-step **Word Lab**: first build the right word form, then choose the grammar form that fits the sentence context.
 
 ## What’s inside
@@ -28,6 +30,7 @@ A polished, static web app for learning English word formation through a two-ste
 
 ```text
 .
+├── .nojekyll       # Serve the site as-is on GitHub Pages
 ├── assets/
 │   └── favicon.svg
 ├── css/
@@ -77,9 +80,15 @@ Each blank includes:
 
 ## Deploy to GitHub Pages
 
+The repository is already configured: **Pages → Source: Deploy from a branch → `main` / `/ (root)`**.
+
+To deploy your own copy:
+
 1. Push the repository to GitHub.
 2. In repository settings, enable **GitHub Pages** from the `main` branch, `/ (root)` folder.
 3. The app will be available at your Pages URL.
+
+The empty `.nojekyll` file keeps GitHub Pages from running Jekyll, so every asset is served exactly as committed.
 
 ## License
 
