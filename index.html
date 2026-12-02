@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WordCraft — a two-step Word Formation and Grammar X-Ray trainer built around 23 sentence challenges.">
+  <meta name="theme-color" content="#2563eb">
+  <title>WordCraft — Word Formation Master</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var savedPrefs = JSON.parse(localStorage.getItem("wordcraft:progress:v1") || "{}");
+      var preferredTheme = savedPrefs.theme;
+      if (preferredTheme !== "dark" && preferredTheme !== "light") {
+        preferredTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = preferredTheme;
+    } catch (error) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Inline icon sprite -------------------------------------------------->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 2.5l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9L12 2.5Z" fill="currentColor"/>
+      <path d="M19 15.5l.9 2.6 2.6.9-2.6.9L19 22.5l-.9-2.6-2.6-.9 2.6-.9.9-2.6Z" fill="currentColor" opacity=".55"/>
+      <path d="M5 14.5l.7 2 2 .7-2 .7L5 20l-.7-2.1-2-.7 2-.7L5 14.5Z" fill="currentColor" opacity=".4"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.6l6.1-.9L12 3.2Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z" fill="currentColor"/>
+      <path d="M16 8.5a5 5 0 010 7M18.8 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24">
+      <path d="M4 9.5v5h3.5L13 19V5L7.5 9.5H4Z" fill="currentColor"/>
+      <path d="M16 9l5 5M21 9l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.2" fill="currentColor"/>
+      <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M20.5 14.4A8.6 8.6 0 019.6 3.5 8.6 8.6 0 1020.5 14.4Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 5.2A2.2 2.2 0 016.2 3H20v16H6.5A1.5 1.5 0 005 20.5V5.2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+      <path d="M5 17.5h15M9 7h7M9 10.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M15.5 15.5l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24">
+      <path d="M19.5 12h-14M11 6.5L5.5 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-xray" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 016.5 3H20v14.5a2.5 2.5 0 01-2.5 2.5H6.5A2.5 2.5 0 014 17.5v-12Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M7.5 7h3M7.5 10h2M7.5 13h3M12.5 9.5l7 0M12.5 13.5l4.5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="16.5" cy="16.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M18.8 18.8L21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24">
+      <path d="M9 18.5h6M10 21h4M8 14.8A6.2 6.2 0 1116 14.8C14.9 15.7 14.5 16.4 14.5 18h-5c0-1.6-.4-2.3-1.5-3.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M7 4h10v5a5 5 0 01-10 0V4Z" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M7 6H4v1.5A3.5 3.5 0 007.5 11M17 6h3v1.5A3.5 3.5 0 0116.5 11M12 14v3M9 21h6M10 17h4v4h-4v-4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path d="M13.5 2.5c.6 3.5-2.6 4.6-2.6 7.2 0 1.2.7 2 1.7 2.4-.2-2 .9-3.2 2.2-4.2.1 2 2.7 3.3 2.7 6.7A5.5 5.5 0 0112 20a5.5 5.5 0 01-5.5-5.4c0-4.3 3.7-6.2 3.8-9.3 1.3.7 2.2 1.8 2.6 3.2.6-2 .4-4.3.6-6Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24">
+      <path d="M4.5 10A8 8 0 1112 20a8 8 0 01-6.4-3.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M4 4v6h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M8.5 10V7.5a3.5 3.5 0 017 0V10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <circle cx="12" cy="15" r="1.3" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 10.5V17M12 7.2v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- Header ------------------------------------------------------------->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./" aria-label="WordCraft home">
+        <span class="brand-mark"><svg class="icon"><use href="#i-spark"></use></svg></span>
+        <span class="brand-copy">
+          <span class="brand-name">WordCraft</span>
+          <span class="brand-sub">Word Formation Master</span>
+        </span>
+      </a>
+
+      <nav class="mode-switch" aria-label="Learning mode">
+        <button class="mode-btn is-active" data-mode="practice" type="button">
+          <span class="mode-dot"></span>Practice
+        </button>
+        <button class="mode-btn" data-mode="test" type="button">
+          <span class="mode-dot"></span>Test
+        </button>
+        <button class="mode-btn" data-mode="review" type="button">
+          <span class="mode-dot"></span>Review
+        </button>
+      </nav>
+
+      <div class="topbar-tools">
+        <div class="stat-pills" aria-label="Session totals">
+          <span class="stat-pill" title="Correct words in your best results">
+            <svg class="icon"><use href="#i-check"></use></svg>
+            <strong id="headerScore">0</strong><small>correct</small>
+          </span>
+          <span class="stat-pill" title="Stars earned">
+            <svg class="icon"><use href="#i-star"></use></svg>
+            <strong id="headerStars">0</strong><small>stars</small>
+          </span>
+        </div>
+        <button class="icon-btn mobile-bank" id="wordbankToggle" type="button" aria-label="Open word bank" title="Word bank">
+          <svg class="icon"><use href="#i-book"></use></svg>
+        </button>
+        <button class="icon-btn" id="soundToggle" type="button" aria-label="Mute sounds" title="Sound on">
+          <svg class="icon"><use href="#i-sound"></use></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+          <svg class="icon"><use href="#i-moon"></use></svg>
+        </button>
+        <button class="icon-btn" id="helpOpen" type="button" aria-label="How WordCraft works" title="How it works">
+          <svg class="icon"><use href="#i-info"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- App shell ---------------------------------------------------------->
+  <main class="app-layout">
+    <div class="scrim" id="scrim" data-action="close-wordbank"></div>
+
+    <aside class="wordbank panel" id="wordbank" aria-label="Word bank reference">
+      <div class="bank-head">
+        <div>
+          <p class="eyebrow">Reference</p>
+          <h2 class="panel-title">Word bank</h2>
+        </div>
+        <button class="icon-btn bank-close" type="button" data-action="close-wordbank" aria-label="Close word bank">
+          <svg class="icon"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="bank-tools">
+        <div class="search-field">
+          <svg class="icon"><use href="#i-search"></use></svg>
+          <input id="bankSearch" type="search" placeholder="Search a root word…" aria-label="Search the word bank" autocomplete="off" spellcheck="false">
+          <button class="search-clear" id="searchClear" type="button" data-action="clear-search" aria-label="Clear search" hidden>
+            <svg class="icon"><use href="#i-close"></use></svg>
+          </button>
+          <kbd>/</kbd>
+        </div>
+        <div class="filter-chips" role="group" aria-label="Filter word bank">
+          <button class="filter-chip is-active" type="button" data-filter="all">All</button>
+          <button class="filter-chip" type="button" data-filter="nouns">Nouns</button>
+          <button class="filter-chip" type="button" data-filter="adjectives">Adj + Adv</button>
+          <button class="filter-chip" type="button" data-filter="verbs">Verbs</button>
+        </div>
+      </div>
+      <div class="bank-scroll" id="bankContent"></div>
+      <div class="bank-empty" id="bankEmpty" hidden>
+        <svg class="icon"><use href="#i-search"></use></svg>
+        <p>No forms match that search.</p>
+        <button class="text-btn" type="button" data-action="clear-search">Clear search</button>
+      </div>
+      <div class="bank-foot">
+        <span class="bank-legend"><i class="legend-dot nouns"></i>Nouns</span>
+        <span class="bank-legend"><i class="legend-dot adjectives"></i>Adj / Adv</span>
+        <span class="bank-legend"><i class="legend-dot verbs"></i>Verbs</span>
+      </div>
+    </aside>
+
+    <section class="workspace" id="workspace"></section>
+
+    <aside class="progress-panel panel" id="progressPanel" aria-label="Your progress"></aside>
+  </main>
+
+  <footer class="site-foot">
+    <span><strong>WordCraft</strong> · 23 sentences · 58 transformations</span>
+    <span>Built for word explorers · <a href="https://github.com/kuchurtep-cpu/wordcraft" target="_blank" rel="noreferrer">GitHub</a></span>
+  </footer>
+
+  <!-- Help dialog -------------------------------------------------------->
+  <dialog class="modal" id="helpDialog">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Quick tour</p>
+        <h2>How WordCraft works</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog="helpDialog" aria-label="Close">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="how-grid">
+        <article class="how-card">
+          <span class="how-num">1</span>
+          <h3>Build the word</h3>
+          <p>Pick the right derived form — noun, verb, adjective or adverb — using the suffix and prefix patterns in the word bank.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-num">2</span>
+          <h3>Read the X-Ray</h3>
+          <p>Choose the grammatical form the sentence needs. Context words like <em>several</em>, <em>have</em> or <em>to</em> are highlighted for you.</p>
+        </article>
+        <article class="how-card">
+          <span class="how-num">3</span>
+          <h3>Check &amp; learn</h3>
+          <p>Every blank comes with a short explanation. Earn up to three stars per sentence and track your progress as you go.</p>
+        </article>
+      </div>
+      <div class="mode-guide">
+        <div class="mode-guide-row">
+          <span class="mode-label practice">Practice</span>
+          <p>Hints and instant feedback. Retry the blanks that need another look.</p>
+        </div>
+        <div class="mode-guide-row">
+          <span class="mode-label test">Test</span>
+          <p>No clues, one attempt. Check the whole sentence when you are ready.</p>
+        </div>
+        <div class="mode-guide-row">
+          <span class="mode-label review">Review</span>
+          <p>The full answer key with every explanation, always open.</p>
+        </div>
+      </div>
+      <p class="modal-note"><strong>Tip:</strong> press <kbd>Enter</kbd> to check a sentence after every blank is filled. Your progress is saved in this browser.</p>
+    </div>
+  </dialog>
+
+  <!-- Reset dialog ------------------------------------------------------->
+  <dialog class="modal modal-small" id="resetDialog">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Start fresh</p>
+        <h2>Reset your progress?</h2>
+      </div>
+      <button class="icon-btn" type="button" data-close-dialog="resetDialog" aria-label="Close">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="reset-copy">This clears your stars, accuracy and completed sentences from this browser. The exercises stay right here.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close-dialog="resetDialog">Keep my progress</button>
+        <button class="btn btn-danger" type="button" id="resetConfirm">Reset everything</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti-layer" id="confetti" aria-hidden="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
